@@ -12,10 +12,19 @@ class Task(models.Model):
         (STATUS_DONE, "Done"),
     ]
 
+    # Who created the task.
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
         related_name="tasks",
+    )
+    # Workspace member responsible for it.
+    assignee = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        related_name="assigned_tasks",
+        null=True,
+        blank=True,
     )
     facility = models.ForeignKey(
         "facilities.Facility",
@@ -26,6 +35,7 @@ class Task(models.Model):
     )
     title = models.CharField(max_length=255)
     description = models.TextField(blank=True)
+    # Free-text assignee from before tasks were linked to members (read-only now).
     assigned_to = models.CharField(max_length=100, blank=True)
     due_date = models.DateField(null=True, blank=True)
     estimated_minutes = models.PositiveIntegerField(null=True, blank=True)

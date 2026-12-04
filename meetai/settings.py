@@ -22,12 +22,14 @@ INSTALLED_APPS = [
     # Third party
     "rest_framework",
     "rest_framework_simplejwt",
+    "rest_framework_simplejwt.token_blacklist",
     "corsheaders",
     "django_filters",
     # Local apps
     "apps.authentication",
     "apps.tasks",
     "apps.facilities",
+    "apps.notes",
 ]
 
 MIDDLEWARE = [

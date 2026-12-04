@@ -4,6 +4,7 @@ from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework_simplejwt.tokens import RefreshToken
 
+from apps.facilities.access import accept_pending_invitations
 from .models import User
 from .serializers import RegisterSerializer, LoginSerializer, UserProfileSerializer
 
@@ -22,6 +23,7 @@ def register(request):
     serializer = RegisterSerializer(data=request.data)
     if serializer.is_valid():
         user = serializer.save()
+        accept_pending_invitations(user)
         return Response(
             {"user": UserProfileSerializer(user).data, "tokens": get_tokens(user)},
             status=status.HTTP_201_CREATED,

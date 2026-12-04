@@ -8,6 +8,7 @@ urlpatterns = [
     path("api/auth/", include("apps.authentication.urls")),
     path("api/tasks/", include("apps.tasks.urls")),
     path("api/facilities/", include("apps.facilities.urls")),
+    path("api/notes/", include("apps.notes.urls")),
 ]
 
 if settings.DEBUG:
