@@ -19,7 +19,7 @@ def visible_tasks(user):
 
 
 class TaskListCreateView(generics.ListCreateAPIView):
-    """GET ?facility=<id>&status=<s>&assignee=<id|me|none>&search=<text>"""
+    """GET ?facility=<id>&status=<s>&priority=<p>&assignee=<id|me|none>&search=<text>"""
 
     permission_classes = [IsAuthenticated]
     serializer_class = TaskSerializer
@@ -36,6 +36,8 @@ class TaskListCreateView(generics.ListCreateAPIView):
             qs = qs.filter(facility_id=params["facility"])
         if params.get("status"):
             qs = qs.filter(status=params["status"])
+        if params.get("priority"):
+            qs = qs.filter(priority=params["priority"])
         assignee = params.get("assignee")
         if assignee == "me":
             qs = qs.filter(assignee=self.request.user)

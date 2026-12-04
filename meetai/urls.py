@@ -9,6 +9,7 @@ urlpatterns = [
     path("api/tasks/", include("apps.tasks.urls")),
     path("api/facilities/", include("apps.facilities.urls")),
     path("api/notes/", include("apps.notes.urls")),
+    path("api/discussions/", include("apps.discussions.urls")),
 ]
 
 if settings.DEBUG:

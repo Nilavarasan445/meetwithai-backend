@@ -30,6 +30,7 @@ INSTALLED_APPS = [
     "apps.tasks",
     "apps.facilities",
     "apps.notes",
+    "apps.discussions",
 ]
 
 MIDDLEWARE = [

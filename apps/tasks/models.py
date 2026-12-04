@@ -12,6 +12,14 @@ class Task(models.Model):
         (STATUS_DONE, "Done"),
     ]
 
+    PRIORITY_CHOICES = [
+        ("none", "No priority"),
+        ("low", "Low"),
+        ("medium", "Medium"),
+        ("high", "High"),
+        ("urgent", "Urgent"),
+    ]
+
     # Who created the task.
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -40,6 +48,11 @@ class Task(models.Model):
     due_date = models.DateField(null=True, blank=True)
     estimated_minutes = models.PositiveIntegerField(null=True, blank=True)
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default=STATUS_TODO)
+    priority = models.CharField(max_length=10, choices=PRIORITY_CHOICES, default="none")
+    # Short lowercase tags, e.g. ["bug", "api"].
+    labels = models.JSONField(default=list, blank=True)
+    # Sub-steps: [{"text": "...", "done": false}, ...]
+    checklist = models.JSONField(default=list, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

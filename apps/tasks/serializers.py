@@ -13,7 +13,8 @@ class TaskSerializer(serializers.ModelSerializer):
     class Meta:
         model = Task
         fields = [
-            "id", "title", "description", "status", "due_date", "estimated_minutes",
+            "id", "title", "description", "status", "priority", "labels", "checklist",
+            "due_date", "estimated_minutes",
             "facility", "assignee", "assignee_detail", "assigned_to", "created_by",
             "created_at", "updated_at",
         ]
@@ -24,6 +25,32 @@ class TaskSerializer(serializers.ModelSerializer):
         if not value:
             raise serializers.ValidationError("Title can't be empty.")
         return value
+
+    def validate_labels(self, value):
+        if not isinstance(value, list) or not all(isinstance(v, str) for v in value):
+            raise serializers.ValidationError("Labels must be a list of text.")
+        cleaned = []
+        for v in value:
+            v = " ".join(v.strip().lower().split())[:30]
+            if v and v not in cleaned:
+                cleaned.append(v)
+        if len(cleaned) > 10:
+            raise serializers.ValidationError("A task can have at most 10 labels.")
+        return cleaned
+
+    def validate_checklist(self, value):
+        if not isinstance(value, list):
+            raise serializers.ValidationError("Checklist must be a list.")
+        if len(value) > 50:
+            raise serializers.ValidationError("A checklist can have at most 50 items.")
+        cleaned = []
+        for item in value:
+            if not isinstance(item, dict) or not isinstance(item.get("text"), str):
+                raise serializers.ValidationError("Each checklist item needs text.")
+            text = item["text"].strip()[:300]
+            if text:
+                cleaned.append({"text": text, "done": bool(item.get("done"))})
+        return cleaned
 
     def validate(self, data):
         request = self.context["request"]
