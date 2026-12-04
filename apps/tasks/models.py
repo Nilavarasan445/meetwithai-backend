@@ -12,13 +12,6 @@ class Task(models.Model):
         (STATUS_DONE, "Done"),
     ]
 
-    meeting = models.ForeignKey(
-        "meetings.Meeting",
-        on_delete=models.CASCADE,
-        related_name="tasks",
-        null=True,
-        blank=True,
-    )
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,

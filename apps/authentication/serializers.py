@@ -39,7 +39,6 @@ class UserProfileSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = [
-            "id", "email", "first_name", "last_name", "plan",
-            "meetings_this_month", "created_at",
+            "id", "email", "first_name", "last_name", "created_at",
         ]
-        read_only_fields = ["id", "email", "plan", "meetings_this_month", "created_at"]
+        read_only_fields = ["id", "email", "created_at"]

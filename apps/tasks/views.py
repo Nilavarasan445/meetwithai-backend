@@ -10,12 +10,12 @@ from .serializers import TaskSerializer, TaskCreateSerializer
 class TaskListCreateView(generics.ListCreateAPIView):
     permission_classes = [IsAuthenticated]
     filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter]
-    filterset_fields = ["status", "meeting", "facility"]
+    filterset_fields = ["status", "facility"]
     search_fields = ["title", "assigned_to"]
     ordering_fields = ["created_at", "due_date", "status"]
 
     def get_queryset(self):
-        queryset = Task.objects.filter(user=self.request.user).select_related("meeting")
+        queryset = Task.objects.filter(user=self.request.user)
         facility_id = self.request.query_params.get("facility")
         if facility_id:
             queryset = queryset.filter(facility_id=facility_id)
